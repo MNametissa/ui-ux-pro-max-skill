@@ -82,6 +82,12 @@ When modifying files:
    cp -r src/ui-ux-pro-max/templates/* cli/assets/templates/
    ```
 
+   If you modified `products.csv`, also rebuild derived CSVs before syncing:
+   ```bash
+   python3 src/ui-ux-pro-max/data/_sync_all.py
+   ```
+   This rebuilds `colors.csv` and `ui-reasoning.csv` to stay 1:1 with `products.csv`.
+
 4. **Reference Folders** - No manual sync needed. The CLI generates these from templates during `uipro init`.
 
 ## Prerequisites
