@@ -50,6 +50,11 @@ CSV_CONFIG = {
         "search_cols": ["Font Pairing Name", "Category", "Mood/Style Keywords", "Best For", "Heading Font", "Body Font"],
         "output_cols": ["Font Pairing Name", "Category", "Heading Font", "Body Font", "Mood/Style Keywords", "Best For", "Google Fonts URL", "CSS Import", "Tailwind Config", "Notes"]
     },
+    "prompt": {
+        "file": "styles.csv",
+        "search_cols": ["Style Category", "AI Prompt Keywords", "CSS/Technical Keywords", "Keywords"],
+        "output_cols": ["Style Category", "AI Prompt Keywords", "CSS/Technical Keywords", "Implementation Checklist", "Design System Variables"]
+    },
     "icons": {
         "file": "icons.csv",
         "search_cols": ["Category", "Icon Name", "Keywords", "Best For"],
