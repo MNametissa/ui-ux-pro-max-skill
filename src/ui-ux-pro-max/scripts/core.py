@@ -215,7 +215,7 @@ def detect_domain(query):
 
     scores = {domain: sum(1 for kw in keywords if re.search(r'\b' + re.escape(kw) + r'\b', query_lower)) for domain, keywords in domain_keywords.items()}
     best = max(scores, key=scores.get)
-    return best if scores[best] > 0 else "style"
+    return best if scores[best] > 0 else "product"
 
 
 def search(query, domain=None, max_results=MAX_RESULTS):
