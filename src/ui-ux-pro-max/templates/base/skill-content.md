@@ -53,7 +53,7 @@ Extract key information from user request:
 - **Product type**: Entertainment (social, video, music, gaming), Tool (scanner, editor, converter), Productivity (task manager, notes, calendar), or hybrid
 - **Target audience**: C-end consumer users; consider age group, usage context (commute, leisure, work)
 - **Style keywords**: playful, vibrant, minimal, dark mode, content-first, immersive, etc.
-- **Stack**: React Native (this project's only tech stack)
+- **Stack**: Identify the target stack (React, Next.js, Vue, Svelte, Flutter, React Native, SwiftUI, etc.)
 
 ### Step 2: Generate Design System (REQUIRED)
 
@@ -131,13 +131,15 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n
 | App interface a11y | `web` | `--domain web "accessibilityLabel touch safe-areas"` |
 | AI prompt / CSS keywords | `prompt` | `--domain prompt "minimalism"` |
 
-### Step 4: Stack Guidelines (React Native)
+### Step 4: Stack Guidelines
 
-Get React Native implementation-specific best practices:
+Get stack-specific implementation best practices for the target framework:
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
+python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack <stack>
 ```
+
+Available stacks: `react`, `nextjs`, `vue`, `svelte`, `astro`, `nuxtjs`, `nuxt-ui`, `html-tailwind`, `shadcn`, `react-native`, `flutter`, `swiftui`, `jetpack-compose`, `threejs`, `angular`, `laravel`
 
 ---
 
@@ -162,7 +164,22 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 
 | Stack | Focus |
 |-------|-------|
-| `react-native` | Components, Navigation, Lists |
+| `react` | Components, hooks, performance |
+| `nextjs` | App Router, RSC, SSR/SSG |
+| `vue` | Composition API, components |
+| `svelte` | Reactivity, transitions |
+| `astro` | Islands, content, SSG |
+| `nuxtjs` | Nuxt 3, composables, SSR |
+| `nuxt-ui` | Nuxt UI component library |
+| `html-tailwind` | Utility-first, responsive |
+| `shadcn` | shadcn/ui + Radix + Tailwind |
+| `react-native` | Mobile, navigation, lists |
+| `flutter` | Widgets, navigation, state |
+| `swiftui` | iOS/macOS native UI |
+| `jetpack-compose` | Android native UI |
+| `threejs` | 3D, WebGL, canvas |
+| `angular` | Directives, modules, RxJS |
+| `laravel` | Blade, Livewire, Inertia |
 
 ---
 
@@ -172,9 +189,9 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 
 ### Step 1: Analyze Requirements
 - Product type: Tool (AI search engine)
-- Target audience: C-end users looking for fast, intelligent search
+- Target audience: Users looking for fast, intelligent search
 - Style keywords: modern, minimal, content-first, dark mode
-- Stack: React Native
+- Stack: Next.js (web)
 
 ### Step 2: Generate Design System (REQUIRED)
 
@@ -197,7 +214,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "search loading animation" --doma
 ### Step 4: Stack Guidelines
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "list performance navigation" --stack react-native
+python3 skills/ui-ux-pro-max/scripts/search.py "performance routing data fetching" --stack nextjs
 ```
 
 **Then:** Synthesize design system + detailed searches and implement the design.
