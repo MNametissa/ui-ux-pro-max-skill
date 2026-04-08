@@ -322,7 +322,7 @@ def format_ascii_box(design_system: dict) -> str:
     lines.append("┌" + "─" * w + "┐")
 
     # Pattern section
-    lines.append(section_header("PATTERN", BOX_WIDTH + 1))
+    lines.append(section_header("PATTERN", BOX_WIDTH))
     lines.append(f"│  Name: {pattern.get('name', '')}".ljust(BOX_WIDTH) + "│")
     if pattern.get('conversion'):
         lines.append(f"│     Conversion: {pattern.get('conversion', '')}".ljust(BOX_WIDTH) + "│")
@@ -333,7 +333,7 @@ def format_ascii_box(design_system: dict) -> str:
         lines.append(f"│       {i}. {section}".ljust(BOX_WIDTH) + "│")
 
     # Style section
-    lines.append(section_header("STYLE", BOX_WIDTH + 1))
+    lines.append(section_header("STYLE", BOX_WIDTH))
     lines.append(f"│  Name: {style.get('name', '')}".ljust(BOX_WIDTH) + "│")
     light = style.get("light_mode", "")
     dark = style.get("dark_mode", "")
@@ -350,7 +350,7 @@ def format_ascii_box(design_system: dict) -> str:
         lines.append(f"│     {perf_a11y}".ljust(BOX_WIDTH) + "│")
 
     # Colors section (extended palette with ANSI swatches)
-    lines.append(section_header("COLORS", BOX_WIDTH + 1))
+    lines.append(section_header("COLORS", BOX_WIDTH))
     color_entries = [
         ("Primary",      "primary",      "--color-primary"),
         ("On Primary",   "on_primary",   "--color-on-primary"),
@@ -375,7 +375,7 @@ def format_ascii_box(design_system: dict) -> str:
             lines.append(line.ljust(BOX_WIDTH) + "│")
 
     # Typography section
-    lines.append(section_header("TYPOGRAPHY", BOX_WIDTH + 1))
+    lines.append(section_header("TYPOGRAPHY", BOX_WIDTH))
     lines.append(f"│  {typography.get('heading', '')} / {typography.get('body', '')}".ljust(BOX_WIDTH) + "│")
     if typography.get("mood"):
         for line in wrap_text(f"Mood: {typography.get('mood', '')}", "│     ", BOX_WIDTH):
@@ -386,22 +386,24 @@ def format_ascii_box(design_system: dict) -> str:
     if typography.get("google_fonts_url"):
         lines.append(f"│     Google Fonts: {typography.get('google_fonts_url', '')}".ljust(BOX_WIDTH) + "│")
     if typography.get("css_import"):
-        lines.append(f"│     CSS Import: {typography.get('css_import', '')[:70]}...".ljust(BOX_WIDTH) + "│")
+        _css = typography.get('css_import', '')
+        _css_display = (_css[:67] + "...") if len(_css) > 70 else _css
+        lines.append(f"│     CSS Import: {_css_display}".ljust(BOX_WIDTH) + "│")
 
     # Key Effects section
     if effects:
-        lines.append(section_header("KEY EFFECTS", BOX_WIDTH + 1))
+        lines.append(section_header("KEY EFFECTS", BOX_WIDTH))
         for line in wrap_text(effects, "│     ", BOX_WIDTH):
             lines.append(line.ljust(BOX_WIDTH) + "│")
 
     # Anti-patterns section
     if anti_patterns:
-        lines.append(section_header("AVOID", BOX_WIDTH + 1))
+        lines.append(section_header("AVOID", BOX_WIDTH))
         for line in wrap_text(anti_patterns, "│     ", BOX_WIDTH):
             lines.append(line.ljust(BOX_WIDTH) + "│")
 
     # Pre-Delivery Checklist section
-    lines.append(section_header("PRE-DELIVERY CHECKLIST", BOX_WIDTH + 1))
+    lines.append(section_header("PRE-DELIVERY CHECKLIST", BOX_WIDTH))
     checklist_items = [
         "[ ] No emojis as icons (use SVG: Heroicons/Lucide)",
         "[ ] cursor-pointer on all clickable elements",
